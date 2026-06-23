@@ -1,0 +1,42 @@
+Stage 1: Schema of the transaction Data 
+
+Field                   Type            Why it is important
+transaction_id          UUID            unique key, not a feature
+employee_id             categorical     spending pattern per employee
+department              categorical     finance vs. engineering spend differs
+cost_center             categorical     budget accountability unit
+vendor_name             categorical     frequency matters — one-off vendors are suspicious
+vendor_country          categorical     cross-border spend = risk signal
+expense_category        categorical     meals, travel, software, hardware, etc.
+amount                  float           core signal — distribution by category is critical  
+currency                categorical     use mostly INR/USD, mix others rarely
+submission_date         datetime        weekday/weekend patterns
+transaction_date        datetime        gap between transaction and submission
+approval_status         categorical     approved / pending / rejected
+payment_method          categorical     corporate card vs. personal reimbursement
+project_code            categorical     links expense to a project
+notes                   string          optional free text — useful later for NLP extension
+is_anomaly              bool            your ground truth label for supervised evaluation
+anomaly_type            string          null for normal, else "duplicate" / "threshold_gaming" / etc.
+
+---------------------------------------------------------------------------------------------
+
+Stage 2 — Generating realistic baseline data
+
+The key insight is that amount must follow a log-normal distribution per category, 
+not a uniform or normal one
+
+----------------------------------------------------------------------------------------------
+
+Stage 3 — Injecting anomalies
+
+Each anomaly type maps to a real-world fraud pattern that intelligent platforms like Yokoy and SAP Concur actually detect. 
+Injecting these on top of the baseline, targeting roughly 5–8% of total volume.
+
+Types of Fraud:
+ 1. Financial / amount-based fraud
+ 2. Behavioural / timing fraud
+
+ ----------------------------------------------------------------------------------------------
+
+ 
