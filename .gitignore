@@ -11,6 +11,7 @@ ml/models/*.pkl
 
 # Data
 *.parquet
+*.csv
 
 # OS
 .DS_Store
