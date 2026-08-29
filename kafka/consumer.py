@@ -1,6 +1,6 @@
 import json
-from confluent_kafka import Consumer
 import sys
+from confluent_kafka import Consumer
 sys.path.append('.')          # so api/ is importable from project root
 from api.scorer import score_transaction
 
@@ -80,5 +80,5 @@ def dummy_scorer(transaction: dict) -> dict:
 
 
 if __name__ == '__main__':
-    run_consumer(dummy_scorer)
-    # run_consumer(score_transaction)  # use the real ML model scorer instead of the dummy one
+    # run_consumer(dummy_scorer)
+    run_consumer(score_transaction)  # use the real ML model scorer instead of the dummy one
